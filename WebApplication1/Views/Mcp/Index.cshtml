@@ -1,0 +1,14 @@
+@{ViewData["Title"]="MCP erişimi";}
+<div class="page-heading"><div><h1>Yapay zekâ asistanı bağlantısı</h1><p class="text-secondary">MCP araçlarına yalnızca kendi hesabınızla erişin.</p></div></div>
+<div class="form-panel">
+<h3>Bağlantı bilgileri</h3>
+<p>MCP Inspector için Streamable HTTP taşımasını ve aşağıdaki adresi kullanın.</p>
+<pre class="token-box">@(Context.Request.Scheme)://@(Context.Request.Host)/mcp</pre>
+@if(ViewBag.Token!=null){<div class="alert alert-success"><strong>Erişim anahtarınız (7 gün geçerli):</strong><p class="mb-0">Bu anahtar yalnızca şimdi gösterilir. Başkasıyla paylaşmayın.</p></div><pre class="token-box">@ViewBag.Token</pre>}
+<p>Authorization başlığına <code>Bearer ANAHTAR</code> yazın. Yeni anahtar üretildiğinde önceki anahtar iptal edilir.</p>
+<div class="actions">
+<form asp-action="Create" method="post"><button class="btn btn-primary">Yeni anahtar üret</button></form>
+<form asp-action="Revoke" method="post"><button class="btn btn-outline-danger">Erişimi iptal et</button></form>
+</div>
+<hr/><h3>Kullanılabilir araçlar</h3><ul><li>uygun_saatler</li><li>asi_takvimi</li><li>randevu_olustur</li></ul>
+</div>

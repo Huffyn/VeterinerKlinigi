@@ -1,0 +1,14 @@
+@model EvcilHayvan
+@{ViewData["Title"]=Model.Id==0?"Yeni evcil hayvan":"evcil hayvan düzenle";}
+<div class="page-heading"><div><h1>@ViewData["Title"]</h1></div><a class="btn btn-outline-secondary" asp-action="Index">Listeye dön</a></div>
+<form class="form-panel" asp-action="@(Model.Id==0?"Create":"Edit")" asp-route-id="@Model.Id" method="post">
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+@if(User.IsInRole("Admin") && Model.Id==0){<div class="mb-3"><label asp-for="SahipId" class="form-label">Hayvan sahibi</label><select asp-for="SahipId" asp-items="ViewBag.Sahipler" class="form-select"><option value="">Üye seçiniz</option></select><span asp-validation-for="SahipId" class="text-danger"></span></div>}
+<div class="mb-3"><label asp-for="Ad" class="form-label"></label><input asp-for="Ad" class="form-control"  /><span asp-validation-for="Ad" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Tur" class="form-label"></label><input asp-for="Tur" class="form-control" placeholder="Kedi, köpek..." /><span asp-validation-for="Tur" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Irk" class="form-label"></label><input asp-for="Irk" class="form-control"  /><span asp-validation-for="Irk" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="DogumTarihi" class="form-label"></label><input asp-for="DogumTarihi" class="form-control" type="date" /><span asp-validation-for="DogumTarihi" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Kilo" class="form-label"></label><input asp-for="Kilo" class="form-control" step="0.01" /><span asp-validation-for="Kilo" class="text-danger"></span></div>
+<button class="btn btn-primary" type="submit">Kaydet</button> <a class="btn btn-outline-secondary" asp-action="Index">Vazgeç</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

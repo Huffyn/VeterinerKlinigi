@@ -1,0 +1,84 @@
+@model List<Randevu>
+
+@{
+    ViewData["Title"] = "Yönetim paneli";
+}
+
+<div class="page-heading">
+    <h1>Yönetim paneli</h1>
+    <a asp-action="Rapor" class="btn btn-primary">Randevu raporu</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="surface stat">
+            <span>Hizmet sayısı</span>
+            <strong>@ViewBag.Hizmet</strong>
+            <a asp-controller="Hizmet" asp-action="Index">Hizmetleri yönet</a>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="surface stat">
+            <span>Veteriner sayısı</span>
+            <strong>@ViewBag.Veteriner</strong>
+            <a asp-controller="Veteriner" asp-action="Index">Hekimleri yönet</a>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="surface stat">
+            <span>Evcil hayvan sayısı</span>
+            <strong>@ViewBag.Hayvan</strong>
+            <a asp-controller="Hayvan" asp-action="Index">Hayvanları gör</a>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="surface stat">
+            <span>Onay bekleyen</span>
+            <strong>@ViewBag.Bekleyen</strong>
+            <a asp-controller="Randevu" asp-action="Index">Randevuları yönet</a>
+        </div>
+    </div>
+</div>
+
+<div class="surface mb-4">
+    <h2>Çalışma saatleri</h2>
+    <a asp-controller="Calisma" asp-action="Index" class="btn btn-outline-secondary">
+        Çalışma saatlerini düzenle
+    </a>
+</div>
+
+<h2 class="mb-3">Son randevular</h2>
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Hayvan</th>
+                <th>Hizmet</th>
+                <th>Tarih</th>
+                <th>Durum</th>
+                <th>İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.EvcilHayvan?.Ad</td>
+                    <td>@r.Hizmet?.Ad</td>
+                    <td>@r.Baslangic.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td><span class="status @r.Durum">@r.Durum</span></td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-primary"
+                           asp-controller="Randevu"
+                           asp-action="Details"
+                           asp-route-id="@r.Id">Detay</a>
+                    </td>
+                </tr>
+            }
+            @if (Model.Count == 0)
+            {
+                <tr><td colspan="5">Henüz randevu bulunmuyor.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

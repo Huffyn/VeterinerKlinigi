@@ -1,0 +1,5 @@
+/Controller/Action/Id
+
+Ornek:
+/Urun/Detay/42
+

@@ -1,0 +1,7 @@
+@model List<WebApplication1.Controllers.RaporSatiri>
+@{ViewData["Title"]="Randevu raporu";}
+<div class="page-heading"><h1>Hizmet bazlı rapor</h1><a asp-action="Index" class="btn btn-outline-secondary">Yönetime dön</a></div>
+<div class="surface mb-4"><p class="text-secondary mb-1">Tamamlanan randevuların toplam cirosu</p><h1 class="mb-0">@Model.Sum(x=>x.Ciro).ToString("N2") ₺</h1></div>
+<div class="table-wrap"><table class="table"><thead><tr><th>Hizmet</th><th>Toplam randevu</th><th>Tamamlanan</th><th>Ciro</th></tr></thead><tbody>
+@foreach(var r in Model){<tr><td>@r.Hizmet</td><td>@r.Toplam</td><td>@r.Tamamlanan</td><td>@r.Ciro.ToString("N2") ₺</td></tr>}
+</tbody></table>@if(Model.Count==0){<div class="empty">Raporlanacak randevu yok.</div>}</div>

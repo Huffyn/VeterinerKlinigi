@@ -1,8 +1,76 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@model List<Hizmet>
+
+@{
+    ViewData["Title"] = "Ana sayfa";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="hero">
+    <h1>PatiKliniği</h1>
+    <p>Veteriner kliniğimize hoş geldiniz. Hizmetlerimizi inceleyebilir,
+       evcil hayvanlarınız için randevu oluşturabilir ve aşı kayıtlarınızı takip edebilirsiniz.</p>
+
+    @if (User.IsInRole("Uye"))
+    {
+        <a class="btn btn-primary" asp-controller="Randevu" asp-action="Create">Randevu al</a>
+        <a class="btn btn-outline-secondary" asp-controller="Hayvan" asp-action="Index">Hayvanlarım</a>
+    }
+    else if (User.Identity?.IsAuthenticated != true)
+    {
+        <a class="btn btn-primary" asp-area="Identity" asp-page="/Account/Register">Kayıt ol</a>
+        <a class="btn btn-outline-secondary" asp-area="Identity" asp-page="/Account/Login">Giriş yap</a>
+    }
+</section>
+
+<section class="mb-4">
+    <h2 class="mb-3">Hizmetlerimiz</h2>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Hizmet</th>
+                    <th>Açıklama</th>
+                    <th>Süre</th>
+                    <th>Ücret</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var h in Model)
+                {
+                    <tr>
+                        <td>@h.Ad</td>
+                        <td>@h.Aciklama</td>
+                        <td>@h.Sure dk</td>
+                        <td>@h.Ucret.ToString("N2") ₺</td>
+                    </tr>
+                }
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="4">Henüz hizmet bulunmuyor.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section>
+    <h2 class="mb-3">Veteriner hekimlerimiz</h2>
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Ad soyad</th>
+                    <th>Uzmanlık alanları</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var v in (List<Veteriner>)ViewBag.Hekimler)
+                {
+                    <tr>
+                        <td>@v.AdSoyad</td>
+                        <td>@v.Uzmanlik</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

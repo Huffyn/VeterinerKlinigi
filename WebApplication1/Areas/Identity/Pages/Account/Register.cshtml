@@ -1,0 +1,112 @@
+@page
+@model RegisterModel
+
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <form id="registerForm"
+              asp-route-returnUrl="@Model.ReturnUrl"
+              method="post">
+
+            <h2>Yeni hesap oluşturun.</h2>
+            <hr />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger" role="alert"></div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Email"
+                       class="form-control"
+                       autocomplete="username"
+                       aria-required="true"
+                       placeholder="ornek@mail.com" />
+
+                <label asp-for="Input.Email">
+                    E-posta
+                </label>
+
+                <span asp-validation-for="Input.Email"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Password"
+                       class="form-control"
+                       autocomplete="new-password"
+                       aria-required="true"
+                       placeholder="Şifre" />
+
+                <label asp-for="Input.Password">
+                    Şifre
+                </label>
+
+                <span asp-validation-for="Input.Password"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.ConfirmPassword"
+                       class="form-control"
+                       autocomplete="new-password"
+                       aria-required="true"
+                       placeholder="Şifre tekrar" />
+
+                <label asp-for="Input.ConfirmPassword">
+                    Şifre Tekrar
+                </label>
+
+                <span asp-validation-for="Input.ConfirmPassword"
+                      class="text-danger"></span>
+            </div>
+
+            <button id="registerSubmit"
+                    type="submit"
+                    class="w-100 btn btn-lg btn-primary">
+                Kayıt Ol
+            </button>
+
+            <p class="mt-3">
+                Zaten hesabınız var mı?
+                <a asp-page="./Login"
+                   asp-route-returnUrl="@Model.ReturnUrl">
+                    Giriş yap
+                </a>
+            </p>
+        </form>
+    </div>
+
+    @if ((Model.ExternalLogins?.Count ?? 0) > 0)
+    {
+        <div class="col-md-6">
+            <section>
+                <h3>Başka bir hesapla kayıt ol</h3>
+                <hr />
+
+                <form id="external-account"
+                      asp-page="./ExternalLogin"
+                      asp-route-returnUrl="@Model.ReturnUrl"
+                      method="post">
+
+                    @foreach (var provider in Model.ExternalLogins!)
+                    {
+                        <button type="submit"
+                                class="btn btn-primary"
+                                name="provider"
+                                value="@provider.Name">
+                            @provider.DisplayName ile kayıt ol
+                        </button>
+                    }
+                </form>
+            </section>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

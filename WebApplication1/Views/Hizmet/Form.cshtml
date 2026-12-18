@@ -1,0 +1,12 @@
+@model Hizmet
+@{ViewData["Title"]=Model.Id==0?"Yeni hizmet":"hizmet düzenle";}
+<div class="page-heading"><div><h1>@ViewData["Title"]</h1><p class="text-secondary mb-0">Hizmet süresini ve ücretini tanımlayın.</p></div><a class="btn btn-outline-secondary" asp-action="Index">Listeye dön</a></div>
+<form class="form-panel" asp-action="@(Model.Id==0?"Create":"Edit")" asp-route-id="@Model.Id" method="post">
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<div class="mb-3"><label asp-for="Ad" class="form-label"></label><input asp-for="Ad" class="form-control"  /><span asp-validation-for="Ad" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Aciklama" class="form-label"></label><textarea asp-for="Aciklama" class="form-control" rows="3"></textarea><span asp-validation-for="Aciklama" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Sure" class="form-label"></label><input asp-for="Sure" class="form-control"  /><span asp-validation-for="Sure" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Ucret" class="form-label"></label><input asp-for="Ucret" class="form-control" step="0.01" /><span asp-validation-for="Ucret" class="text-danger"></span></div>
+<button class="btn btn-primary" type="submit">Kaydet</button> <a class="btn btn-outline-secondary" asp-action="Index">Vazgeç</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,33 @@
+@model RandevuForm
+@{ViewData["Title"]=Model.Id==0?"Yeni randevu":"randevu düzenle";}
+<div class="page-heading"><div><h1>@ViewData["Title"]</h1><p class="text-secondary mb-0">Hizmet, hekim ve zaman seçin. Uygun saatler API üzerinden listelenir.</p></div><a class="btn btn-outline-secondary" asp-action="Index">Listeye dön</a></div>
+<form class="form-panel" asp-action="@(Model.Id==0?"Create":"Edit")" asp-route-id="@Model.Id" method="post">
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<div class="mb-3"><label asp-for="EvcilHayvanId" class="form-label"></label><select asp-for="EvcilHayvanId" asp-items="ViewBag.Hayvanlar" class="form-select"><option value="">Seçiniz</option></select><span asp-validation-for="EvcilHayvanId" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="HizmetId" class="form-label"></label><select asp-for="HizmetId" asp-items="ViewBag.Hizmetler" class="form-select"><option value="">Seçiniz</option></select><span asp-validation-for="HizmetId" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="VeterinerId" class="form-label"></label><select asp-for="VeterinerId" asp-items="ViewBag.Veterinerler" class="form-select"><option value="">Seçiniz</option></select><span asp-validation-for="VeterinerId" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Baslangic" class="form-label"></label><input asp-for="Baslangic" class="form-control" type="datetime-local" step="900" /><span asp-validation-for="Baslangic" class="text-danger"></span></div>
+<div class="mb-4"><button type="button" id="saatAra" class="btn btn-outline-primary">Uygun saatleri getir</button><div id="saatSonuc" class="mt-3" aria-live="polite"></div></div>
+<button class="btn btn-primary" type="submit">Kaydet</button> <a class="btn btn-outline-secondary" asp-action="Index">Vazgeç</a>
+</form>
+@section Scripts {
+<partial name="_ValidationScriptsPartial" />
+<script>
+$("#saatAra").on("click", async function(){
+    const hizmetId=$("#HizmetId").val(), tarih=$("#Baslangic").val().slice(0,10), sonuc=$("#saatSonuc");
+    sonuc.empty();
+    if(!hizmetId||!tarih){sonuc.text("Önce hizmet ve tarih seçin.");return;}
+    try{
+        const res=await fetch("/api/uygun-saatler?"+new URLSearchParams({hizmetId,tarih}));
+        if(!res.ok){sonuc.text("Uygun saatler alınamadı.");return;}
+        const slots=await res.json();
+        if(!slots.length){sonuc.text("Bu tarihte uygun saat bulunamadı.");return;}
+        for(const slot of slots){
+            $("<button>",{type:"button",class:"btn btn-sm btn-outline-secondary me-2 mb-2",text:slot.veteriner+" • "+slot.baslangic.slice(11,16)}).on("click",function(){
+                $("#VeterinerId").val(slot.veterinerId);$("#Baslangic").val(slot.baslangic.slice(0,16));sonuc.text("Saat seçildi.");
+            }).appendTo(sonuc);
+        }
+    }catch{sonuc.text("Bağlantı hatası.");}
+});
+</script>
+}

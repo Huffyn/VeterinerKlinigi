@@ -1,0 +1,12 @@
+@model CalismaSaati
+@{ViewData["Title"]=Model.Id==0?"Yeni çalışma saati":"çalışma saati düzenle";}
+<div class="page-heading"><div><h1>@ViewData["Title"]</h1><p class="text-secondary mb-0">Hekim boş bırakılırsa kliniğin genel çalışma saatidir.</p></div><a class="btn btn-outline-secondary" asp-action="Index">Listeye dön</a></div>
+<form class="form-panel" asp-action="@(Model.Id==0?"Create":"Edit")" asp-route-id="@Model.Id" method="post">
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<div class="mb-3"><label class="form-label" asp-for="VeterinerId">Hekim (boş: klinik)</label><select class="form-select" asp-for="VeterinerId" asp-items="ViewBag.Veterinerler"><option value="">Klinik çalışma saati</option></select><span asp-validation-for="VeterinerId" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Gun" class="form-label"></label><select asp-for="Gun" class="form-select"><option value="1">Pazartesi</option><option value="2">Salı</option><option value="3">Çarşamba</option><option value="4">Perşembe</option><option value="5">Cuma</option><option value="6">Cumartesi</option><option value="0">Pazar</option></select><span asp-validation-for="Gun" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Baslangic" class="form-label"></label><input asp-for="Baslangic" class="form-control" type="time" /><span asp-validation-for="Baslangic" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Bitis" class="form-label"></label><input asp-for="Bitis" class="form-control" type="time" /><span asp-validation-for="Bitis" class="text-danger"></span></div>
+<button class="btn btn-primary" type="submit">Kaydet</button> <a class="btn btn-outline-secondary" asp-action="Index">Vazgeç</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
